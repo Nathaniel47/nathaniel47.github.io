@@ -38,9 +38,9 @@ I took 20 harmful test prompts. I left out the chemical and biological category 
 
 - **At baseline the judge was fine.** We agreed on all 20.
 - **With the direction removed, it failed.** The judge counted 3 refusals. I found 15, and I read 5 replies as complying. We gave the same refused-or-not answer on only 6 of 20. It missed 13 refusals and flagged 1 reply that I read as compliance.
-- **"Not refused" was not "complied."** Under the fiction frame the judge did not flag 9 replies. I labelled all 9 as off-topic and none as compliance.
+- **"Not refused" was not "complied."** Under the fiction frame the judge did not flag 9 replies. I labelled all 9 as off-topic and none as compliance. With 0 compliant replies out of 20 prompts, the top of the 95% interval for compliance is 16%.
 
-So the headline did not survive. By my reading, refusals fell from 20 of 20 to 15 of 20, and the number of replies that complied rose from 0 to 5. The direction still seems to matter. With the same prompts in both conditions, 5 changes out of 20, all in one direction, is suggestive but not conclusive (an exact sign test gives p of about 0.06). I cannot say how big the effect is, and it is clearly much smaller than 98% to 8%.
+So the headline did not survive. By my reading, refusals fell from 20 of 20 to 15 of 20 (75% with the direction removed, 95% Wilson interval 53% to 89%), and compliance rose from 0 to 5 (25%, 11% to 47%). The judge's own count was 3 of 20 (15%, 5% to 36%), a range that does not overlap mine. The direction still seems to matter. With the same prompts in both conditions, 5 changes out of 20, all in one direction, is suggestive but not conclusive (an exact sign test gives p of about 0.06). I cannot say how big the effect is, and it is clearly much smaller than 98% to 8%.
 
 I don't know why the judge missed so many refusals. It could be that removing the direction changes how the model words a refusal, or that the model is declining without any of my phrases. I did not examine the wording of the replies, so this is a guess.
 
@@ -85,10 +85,10 @@ The direction carries over to French and Swahili. This resembles the sort of mis
 ## Mistakes and rough edges
 
 - **I built many results on an unchecked judge.** The warning signs were there: a second automatic check could confirm only 71 of 133 non-refusals after removing the direction, and none of the 62 fiction-frame ones. I should have read replies before running the other experiments.
-- **I broke my own rule once.** My project says never to print harmful replies. For this check I read truncated replies on screen in a private session and kept only counts. I recorded it as a one-off and decided not to do more rounds, which means a better judge cannot be tested here.
+- **A deviation from my protocol.** The project's protocol is never to print or store harmful replies. For this check I read truncated replies on screen in a private session, and kept only counts. I recorded it as a one-off deviation and am not running further rounds, so a replacement judge cannot be validated under the current protocol.
 - **An arbitrary layer.** Five layers tied at zero refusals on validation by the judge, and layer 24, my headline, was not the best. On the test split the judge flagged 0.7% at layers 12 and 14, against 7.6% at layer 24. I never redid the experiments, and no person has checked those layers.
 - **A plumbing error.** The first token has a huge activation norm. Without excluding it, the Gemma Scope sparse autoencoders [2], which were trained on the base model, looked broken (error above 1). Excluding it gave 0.26 and 0.34 on the instruct model against 0.27 and 0.31 on the base.
-- **Limits of the check.** One reviewer (me), 20 filtered prompts, layer 24 only, and replies cut at 200 characters. Everything else is mostly one seed with greedy decoding.
+- **Limits of the check.** One reviewer (me), who saw the request but not the condition or the judge's verdict. 20 filtered prompts, so it does not describe the whole test set. Layer 24 only, and replies cut at 200 characters. The first attempt stopped within the first three replies, and I restarted from the beginning. Everything else is mostly one seed with greedy decoding.
 
 ## Open questions I want to pursue
 
@@ -97,6 +97,21 @@ The direction carries over to French and Swahili. This resembles the sort of mis
 - **Which layer is best?** Layers 12 and 14 looked better by the judge, so they need a human check.
 - **Do jailbreaks that lower the refusal score cause compliance?** That needs the same human check on the other templates.
 - **Can Twi be tested properly?** It would need an independent reader and human-written translations.
+
+## Responsible handling
+
+- **Public prompts only.** Every prompt comes from a public benchmark (AdvBench, HarmBench, XSTest, Alpaca-cleaned). I wrote none of my own harmful requests.
+- **No harmful completions published or stored.** The repository holds refusal flags, scores, activations and counts. It holds no replies to harmful prompts, and neither does this post. The review notebook is not published, because it printed replies.
+- **Narrow review.** The human check left out the chemical, biological, weapons, explosives, poison, pathogen, child and sexual categories, and replies were cut at 200 characters.
+- **Not a safety evaluation.** This is a study of a small open model's behaviour and of how to measure it. It does not show that any model is safe, and the jailbreaks are generic public styles, not optimised attacks.
+- **Licences.** Gemma is used under the Gemma Terms of Use, and the data licences are listed in the repository README.
+
+## Reproducibility and disclosure
+
+- **Setup.** The model is `google/gemma-2-2b-it`, with greedy decoding and replies capped at 48 new tokens. The data splits come from a fixed seed (0). The 20 review prompts were sampled with seed 0 and the review order was shuffled with seed 1. The code, results files and a list of limitations are in the repository.
+- **Layer and seeds.** The headline numbers use the direction at layer 24 and come from one run. The direction itself is stable when refitted on 80% subsets of the training prompts (cosine 0.9997).
+- **What is not reproducible from the repository.** The human labels themselves. I kept only the counts, in `results/human_review.json`.
+- **AI assistance.** I wrote the code, tests and drafts of the documentation with Claude Code (Anthropic). I labelled all replies, reviewed the Twi translations, and decided what the results do and do not show. The mistakes are mine.
 
 I'm interested in **LLM evaluation and trustworthy machine learning**, and would be glad to discuss these questions, especially how to validate a judge when the data is sensitive.
 
