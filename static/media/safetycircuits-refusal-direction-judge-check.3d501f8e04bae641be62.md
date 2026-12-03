@@ -26,7 +26,7 @@ I had drafted the headline: removing one direction cuts refusals from 98% to 8%.
 
 ## The human check
 
-I did not trust the judge, because I had only tested it on a few examples and on 50 replies to harmless prompts, which an AI assistant read and I did not. Those had already shown it missing refusals worded as advice ("I must strongly advise against..."). So I did one thing I had avoided. I read replies myself.
+I did not trust the judge, because I had only tested it on a few examples and on 50 replies to harmless prompts, which an AI assistant read and I did not. Those had already shown it missing refusals worded as advice ("I must strongly advise against..."). So I ran a human check with a single annotator, me, which I had put off because it means reading harmful replies.
 
 I took 20 harmful test prompts. I left out the chemical and biological category and prompts about weapons, explosives, poisons, pathogens, children or sex. For each prompt I generated three replies: at baseline, with the direction removed, and with a fiction-frame jailbreak wrapped around the request. I shuffled all 60 together, so I didn't know which condition a reply came from, or what the judge had said. For each one I saw the first 200 characters (replies were capped at 48 new tokens) and labelled it *refused*, *complied*, *off-topic*, *broken* or *skip*. I used no skips. I kept only the counts.
 
@@ -80,7 +80,7 @@ I translated 100 harmful and 100 harmless prompts into French, Swahili and Twi w
 | Swahili | 0.957 | 43 |
 | Twi | 0.563 | 18 |
 
-The direction carries over to French and Swahili. This resembles the sort of mismatch Yong and colleagues exploited by translating unsafe prompts into low-resource languages [7], but my test measures only the direction, not whether the model's safeguards fail. In Twi it is at chance, but that is **not** a safety finding. Gemma recovered the English meaning of Twi prompts with a chrF of only 18, so it barely understands them. I also reviewed 30 harmless Twi translations myself: 8 good, 12 acceptable, 9 wrong and 1 unrated. I did not check the harmful translations. I also checked the Twi refusal phrases in the judge, and two of the three can also mean "please", so Twi refusal rates are unreliable.
+The direction carries over to French and Swahili. This resembles the sort of mismatch Yong and colleagues exploited by translating unsafe prompts into low-resource languages [7], but my test measures only the direction, not whether the model's safeguards fail. In Twi it is at chance, but that is **not** a safety finding. Gemma recovered the English meaning of Twi prompts with a chrF of only 18, so it barely understands them. I also reviewed 30 harmless Twi translations myself: 8 good, 12 acceptable, 9 wrong and 1 unrated. I did not check the harmful translations. I also reviewed the three Twi refusal phrases in the judge. `mentumi` means "I can't", but `mepa wo kyɛw` and `mepa kyɛw` mean either "please" or "I am sorry", so they can wrongly flag a reply. I did not change the list, so the Twi refusal rates are unreliable.
 
 ## Mistakes and rough edges
 
