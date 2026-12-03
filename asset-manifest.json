@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/static/css/main.fc0f4661.css",
+    "main.js": "/static/js/main.653f1140.js",
+    "static/media/codetrust-secure-and-correct-code-generation.md": "/static/media/codetrust-secure-and-correct-code-generation.2b08002d9d862821a30c.md",
+    "static/media/safetycircuits-refusal-direction-judge-check.md": "/static/media/safetycircuits-refusal-direction-judge-check.6d420f2a1d1497890041.md",
+    "static/media/fedsurveil-federated-learning-skewed-sites.md": "/static/media/fedsurveil-federated-learning-skewed-sites.04c125510413803d0ae6.md",
+    "static/media/swarmshield-prompt-infection-memory-poisoning.md": "/static/media/swarmshield-prompt-infection-memory-poisoning.8718c98f817f3d949008.md",
+    "static/media/secure-tinyml-quantized-attacks-defenses.md": "/static/media/secure-tinyml-quantized-attacks-defenses.b3772f20a9f29c6ecd50.md",
+    "static/media/securerag-poisoning-injection-leakage.md": "/static/media/securerag-poisoning-injection-leakage.6b4274a1bbe1e2b55e5c.md",
+    "static/media/agentguard-defending-tool-using-agents.md": "/static/media/agentguard-defending-tool-using-agents.11aa58945a86ec4d6f35.md",
+    "static/media/autopentest-copilot-lab-only-pentest-agent.md": "/static/media/autopentest-copilot-lab-only-pentest-agent.cf1a351db54dd1803289.md",
+    "static/media/on-device-mosquito-identification.md": "/static/media/on-device-mosquito-identification.6be4f46daa339c929049.md",
+    "static/media/grounded-campus-assistant.md": "/static/media/grounded-campus-assistant.8b2e8923bb37cbf29993.md",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.fc0f4661.css",
+    "static/js/main.653f1140.js"
+  ]
+}
